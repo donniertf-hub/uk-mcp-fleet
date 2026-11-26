@@ -205,7 +205,9 @@ Agents: `POST <bundles>/checkout?bundle=<id>` then `GET /token?session_id=`, or 
 One pass, one pack per included server, valid 90 days. Agents: `POST /checkout?bundle=area5|all10` → `GET /token?session_id=` → `Authorization: Bearer <pass>`.
 
 ## 🤖 Agent-ready buying
-Every subscription server exposes `/llms.txt`, `/.well-known/mcp` (server card), `/pricing.json`, `POST /checkout` (returns a Stripe Checkout URL) and `GET /token?session_id=` (returns the access token once paid). Free tiers need no key.
+Every subscription server exposes `/llms.txt`, `/.well-known/mcp` (server card), `/pricing.json`, `POST /checkout` (returns a Stripe Checkout URL) and `GET /token?session_id=` (returns the access token once paid). Free tiers need no key. Free tools allow 5 calls/day per IP.
+
+Pay-per-call uses **x402 v2** (USDC on Base, `eip155:8453`): an unpaid `POST <server>/x402/<tool>` returns HTTP 402 with a `PAYMENT-REQUIRED` header; retry with `PAYMENT-SIGNATURE` and read the receipt from `PAYMENT-RESPONSE`. Legacy x402 v1 clients (`X-PAYMENT`) are still accepted. Each server publishes `/openapi.json` and `/.well-known/x402`, and the fleet is listed on x402scan.
 
 ## ⭐ New: UK Postcode Property Report — £2.99
 
