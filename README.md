@@ -1,5 +1,7 @@
 # UK public data for agents
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-donniertf-hub-uk-mcp-fleet-294d8930/badge.svg)](https://www.tensorblock.co/mcp/servers/github-donniertf-hub-uk-mcp-fleet-294d8930)
+
 ## Start here: connect, try free data, then choose a pack
 
 This repository is the product catalogue and setup guide, not the official public registers. You do not need to contact us to try the free tools.
